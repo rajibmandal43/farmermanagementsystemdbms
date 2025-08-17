@@ -21,7 +21,9 @@ def load_user(user_id):
     return User.query.get(int(user_id))
 
 # app.config['SQLALCHEMY_DATABASE_URL']='mysql://username:password@localhost/databas_table_name'
-app.config['SQLALCHEMY_DATABASE_URI']='mysql://root:@localhost/farmers'
+app.config['SQLALCHEMY_DATABASE_URI'] = "mysql+pymysql://root@localhost/farmers"
+
+
 db=SQLAlchemy(app)
 
 # here we will create db models that is tables

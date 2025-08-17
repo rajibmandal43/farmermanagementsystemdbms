@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: farmer-system
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn main:app"
+    envVars:
+      - key: DATABASE_URL
+        value: mysql+pymysql://root:password@your-db-host/dbname
